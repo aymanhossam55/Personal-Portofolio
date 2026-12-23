@@ -138,7 +138,10 @@ export default function App() {
               <li key={certificate.name}>
                 <span>0{i+1}</span>
                 {certificate.url ? (
-                  <a href={certificate.url} target="_blank" rel="noreferrer">{certificate.name}<ArrowUpRight size={14}/></a>
+                  <a href={certificate.url} target="_blank" rel="noreferrer" className="certificate-link">
+                    <span className="certificate-name">{certificate.name}</span>
+                    <span className="certificate-action">View certificate <ArrowUpRight size={14}/></span>
+                  </a>
                 ) : certificate.name}
               </li>
             ))}</ul>
