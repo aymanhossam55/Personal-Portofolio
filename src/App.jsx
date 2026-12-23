@@ -19,7 +19,17 @@ function ProjectCard({ p, i }) {
   return <motion.article ref={ref} className="project-card" onMouseMove={move} onMouseLeave={leave} initial={{opacity:0,y:45}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.8,delay:i*.08}}>
     <div className="project-top"><span>{p.number}</span><span>{p.date}</span></div>
     <div className="project-orb"><span /></div>
-    <div className="project-content"><p>{p.subtitle}</p><h3>{p.title}</h3><p className="project-description">{p.description}</p><div className="tag-row">{p.tags.map(t => <span key={t}>{t}</span>)}</div></div>
+    <div className="project-content">
+      <p>{p.subtitle}</p>
+      <h3>{p.title}</h3>
+      <p className="project-description">{p.description}</p>
+      <div className="tag-row">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+      {p.url && (
+        <a className="project-link" href={p.url} target="_blank" rel="noreferrer">
+          View project <ArrowUpRight size={16}/>
+        </a>
+      )}
+    </div>
   </motion.article>
 }
 
@@ -34,7 +44,25 @@ export default function App() {
     const raf=time => {lenis.raf(time); frame=requestAnimationFrame(raf)}
     frame=requestAnimationFrame(raf)
     const ctx=gsap.context(()=>gsap.to('.hero-name .char',{y:0,opacity:1,stagger:.025,duration:.8,ease:'power4.out',delay:.25}))
-    return () => {cancelAnimationFrame(frame);lenis.destroy();ctx.revert()}
+    const heroGrid=document.querySelector('.hero-grid')
+    const portrait=document.querySelector('.portrait-wrap')
+    const handleHeroMove=(event)=>{
+      if(!heroGrid||!portrait||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+      const rect=heroGrid.getBoundingClientRect()
+      const x=(event.clientX-rect.left)/rect.width-.5
+      const y=(event.clientY-rect.top)/rect.height-.5
+      gsap.to(portrait,{rotateY:x*10,rotateX:y*-8,x:x*18,y:y*12,duration:.7,ease:'power3.out',transformPerspective:1000})
+    }
+    const resetHero=()=>gsap.to(portrait,{rotateY:0,rotateX:0,x:0,y:0,duration:.9,ease:'elastic.out(1,.55)'})
+    heroGrid?.addEventListener('mousemove',handleHeroMove)
+    heroGrid?.addEventListener('mouseleave',resetHero)
+    return () => {
+      cancelAnimationFrame(frame)
+      lenis.destroy()
+      heroGrid?.removeEventListener('mousemove',handleHeroMove)
+      heroGrid?.removeEventListener('mouseleave',resetHero)
+      ctx.revert()
+    }
   },[])
 
   const go=id => {setMenu(false);document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:'smooth'})}
@@ -69,8 +97,14 @@ export default function App() {
                 <button className="circle-button" onClick={()=>go('Projects')} aria-label="Explore projects"><ArrowDown size={20}/></button>
               </div>
             </div>
+            <div className="profile-links" aria-label="Professional profiles">
+              <a href="https://github.com/aymanhossam55" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a>
+              <a href="https://www.linkedin.com/in/ayman-hossam/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14}/></a>
+            </div>
           </Reveal>
           <motion.div className="portrait-wrap" initial={{opacity:0,scale:.82,rotate:3}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.2,delay:.15,ease:[.22,1,.36,1]}}>
+            <div className="portrait-ring ring-one"/>
+            <div className="portrait-ring ring-two"/>
             <div className="portrait-glow"/>
             <div className="portrait-frame"><div className="portrait-code"><span>&lt;developer&gt;</span><div className="code-window"><i/><i/><i/></div><strong>AH</strong><small>React.js</small><span>&lt;/developer&gt;</span></div></div>
             <motion.div className="floating-badge" animate={{y:[0,-12,0],rotate:[-4,2,-4]}} transition={{duration:4,repeat:Infinity,ease:'easeInOut'}}><span>2+</span><small>Years of<br/>experience</small></motion.div>
@@ -100,7 +134,14 @@ export default function App() {
           </div>
           <div className="certificate-card">
             <p className="eyebrow">Certificates</p>
-            <ul>{certificates.map((certificate,i)=><li key={certificate}><span>0{i+1}</span>{certificate}</li>)}</ul>
+            <ul>{certificates.map((certificate,i)=>(
+              <li key={certificate.name}>
+                <span>0{i+1}</span>
+                {certificate.url ? (
+                  <a href={certificate.url} target="_blank" rel="noreferrer">{certificate.name}<ArrowUpRight size={14}/></a>
+                ) : certificate.name}
+              </li>
+            ))}</ul>
           </div>
         </Reveal>
       </section>
@@ -115,7 +156,22 @@ export default function App() {
         <div className="skills-grid">{skillGroups.map((g,i)=><Reveal className="skill-group" key={g.label} delay={i*.07}><span>0{i+1}</span><h3>{g.label}</h3><ul>{g.skills.map(s=><li key={s}>{s}</li>)}</ul></Reveal>)}</div>
       </section>
 
-      <section className="contact" id="contact"><div className="contact-glow"/><Reveal><p className="eyebrow">Have a project in mind?</p><h2>LET'S CREATE<br/><em>SOMETHING GREAT.</em></h2></Reveal><Reveal className="contact-actions" delay={.15}><a className="contact-button" href="mailto:aymanhossam669@gmail.com"><Mail size={19}/>Start a conversation<ArrowUpRight size={19}/></a><div className="contact-details"><a href="tel:+201007508372"><Phone size={16}/>01007508372</a><a href="mailto:aymanhossam669@gmail.com"><Mail size={16}/>aymanhossam669@gmail.com</a><span><MapPin size={16}/>Giza, Egypt</span></div></Reveal></section>
+      <section className="contact" id="contact">
+        <div className="contact-glow"/>
+        <Reveal><p className="eyebrow">Have a project in mind?</p><h2>LET'S CREATE<br/><em>SOMETHING GREAT.</em></h2></Reveal>
+        <Reveal className="contact-actions" delay={.15}>
+          <a className="contact-button" href="mailto:aymanhossam669@gmail.com"><Mail size={19}/>Start a conversation<ArrowUpRight size={19}/></a>
+          <div className="contact-details">
+            <a href="tel:+201007508372"><Phone size={16}/>01007508372</a>
+            <a href="mailto:aymanhossam669@gmail.com"><Mail size={16}/>aymanhossam669@gmail.com</a>
+            <span><MapPin size={16}/>Giza, Egypt</span>
+          </div>
+          <div className="contact-socials">
+            <a href="https://www.linkedin.com/in/ayman-hossam/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14}/></a>
+            <a href="https://github.com/aymanhossam55" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a>
+          </div>
+        </Reveal>
+      </section>
     </main>
 
     <footer>

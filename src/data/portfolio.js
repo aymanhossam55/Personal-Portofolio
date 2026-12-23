@@ -6,6 +6,7 @@ export const projects = [
     description: 'A community-focused web experience that helps students discover activities and connect with the MSP Al-Azhar community.',
     tags: ['React', 'Community', 'Responsive UI'],
     date: '2025',
+    url: 'https://drive.google.com/file/d/1sdrFi6JVNKHWrhtCLPVm1IdG0ifyDilY/view?usp=sharing',
   },
   {
     number: '02',
@@ -14,6 +15,7 @@ export const projects = [
     description: 'A polished, responsive cookware storefront with engaging product displays, intuitive browsing, and a frictionless shopping experience.',
     tags: ['React', 'E-Commerce', 'UI/UX'],
     date: '2024',
+    url: 'https://grif-cookware.vercel.app/',
   },
   {
     number: '03',
@@ -22,6 +24,7 @@ export const projects = [
     description: 'A welcoming website showcasing cleaning services for homes and villas through clear offerings and a user-friendly interface.',
     tags: ['React', 'Landing Page', 'Services'],
     date: '2024',
+    url: 'https://juzal-cleaning-services-git-main-ayman-hossams-projects.vercel.app/',
   },
   {
     number: '04',
@@ -30,6 +33,7 @@ export const projects = [
     description: 'A centralized dashboard designed to help teams manage business operations efficiently with a focused, maintainable interface.',
     tags: ['Dashboard', 'React', 'Data UI'],
     date: '2025',
+    url: 'https://www.linkedin.com/posts/mohamed-ashraf-984a03248_reactjs-typescript-erpsystem-ugcPost-7353493938063745025-ax1B/',
   },
   {
     number: '05',
@@ -38,6 +42,7 @@ export const projects = [
     description: 'A real-time web application enabling users to communicate online through a modern and responsive interface.',
     tags: ['React', 'Real-Time', 'Web App'],
     date: '2024',
+    url: 'https://chat-io-front-end-nine.vercel.app',
   },
 ]
 
@@ -85,8 +90,20 @@ export const skillGroups = [
 ]
 
 export const certificates = [
-  'Internship at MYM — Make-Your-Miracle',
-  'Developing Front-Apps with React',
-  'DEPI Certificate of Graduation — React Developer',
-  'Joint Executive Company',
+  {
+    name: 'Internship at MYM — Make-Your-Miracle',
+    url: 'https://drive.google.com/drive/folders/15O6COvpCSy1sr5c39jVUu6S94RJMFHRg',
+  },
+  {
+    name: 'Developing Front-Apps with React',
+    url: 'https://www.coursera.org/account/accomplishments/verify/B72YTZ58PV7A',
+  },
+  {
+    name: 'DEPI Certificate of Graduation — React Developer',
+    url: 'https://drive.google.com/drive/folders/1WkN_pHn4KsHoKhhlJKLQc0W6DB51Go45',
+  },
+  {
+    name: 'Joint Executive Company',
+    url: 'https://drive.google.com/file/d/1C6dZH_sfwhlC3FtiPx6DnY5VkkfX2lTt/view',
+  },
 ]
